@@ -1,6 +1,6 @@
 The schema for PostgreSQL using Sequelize ORM
 
-This project has 5 tables: Users, Events, MessageBoard, Schedule, Friends
+This project has 6 tables: Users, Events, EventsList, MessageBoard, Schedule, Friends
 
 ## `Users`
 
@@ -28,7 +28,8 @@ This project has 5 tables: Users, Events, MessageBoard, Schedule, Friends
 | `body`               | string    | not null, indexed              |
 | `userId`             | integer   | not null, indexed, foreign key |
 | `friendId`           | integer   | not null, indexed, foreign key |
-| `scheduleId`         | integer   | not null, indexed, foreign key |
+| `startTime`          | timestamp | not null, indexed, foreign key |
+| `endTime`            | timestamp | not null, indexed, foreign key |
 | `createdAt`          | datetime  | not null                       |
 | `updatedAt`          | datetime  | not null                       |
 
@@ -37,9 +38,25 @@ This project has 5 tables: Users, Events, MessageBoard, Schedule, Friends
 - unique index on `[name, userId]`
 - Sequelize `belongsTo` `Users` association
 - Sequelize `hasMany` `Friends` association
-- Sequelize `hasMany` `Schedule` association
+- Sequelize `belongsTo` `Schedule` association
 
 > unique index on `[name, userId]` will only allow an event to be created by the same user once.
+
+## `EventsList`
+
+| column name       | data type | details                       |
+|:-----------------:|:---------:|:-----------------------------:|
+| `id`              | integer   | not null, primary key         |
+| `eventId`         | integer   | not null, foreignKey          |
+| `friendId`        | integer   | not null, indexed, foreign key|
+| `createdAt`       | datetime  | not null                      |
+| `updatedAt`       | datetime  | not null                      |
+
+- unique primary key on `id`
+- unique index on `[friendId, userId]`
+- foreign key on `eventId` connects to Event table on id
+- foreign key on `eventId` connects to Event table on friendId
+- Sequelize `belongsTo` `Users` association
  
 ## `MessageBoard`
 
@@ -64,7 +81,8 @@ This project has 5 tables: Users, Events, MessageBoard, Schedule, Friends
 |:-----------------:|:---------:|:-----------------------------:|
 | `id`              | integer   | not null, primary key         |
 | `userId`          | integer   | not null, indexed, foreignKey |
-| `scheduleId`      | integer   | not null, indexed, foreignKey |
+| `startTime`       | timestamp | not null, indexed, foreignKey |
+| `endTime`         | timestamp | not null, indexed, foreignKey |
 | `createdAt`       | datetime  | not null                      |
 | `updatedAt`       | datetime  | not null                      |
 
@@ -72,6 +90,7 @@ This project has 5 tables: Users, Events, MessageBoard, Schedule, Friends
 - foreign key on `userId` connects to Users table on id
 - unique index on `[scheduleId]`
 - Sequelize `belongsTo` `Users` association
+- Sequelize `hasMany` `Events` association
 
 
 ## `Friends`
