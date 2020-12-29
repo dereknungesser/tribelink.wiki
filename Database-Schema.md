@@ -17,7 +17,7 @@ This project has 5 tables: Users, Events, MessageBoard, Schedule, Friends
 - unique index on `email`
 - Sequelize `hasMany` `Events` association
 - Sequelize `hasMany` `MessageBoard` association
-- Sequelize `hasMany` `Schedule` association
+- Sequelize `hasOne` `Schedule` association
   
 ## `Events`
 
@@ -37,7 +37,7 @@ This project has 5 tables: Users, Events, MessageBoard, Schedule, Friends
 - unique index on `[name, userId]`
 - Sequelize `belongsTo` `Users` association
 - Sequelize `hasMany` `Friends` association
-- Sequelize `hasOne` `Schedule` association
+- Sequelize `hasMany` `Schedule` association
 
 > unique index on `[name, userId]` will only allow an event to be created by the same user once.
  
